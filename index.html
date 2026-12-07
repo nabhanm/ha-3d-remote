@@ -1583,7 +1583,7 @@ function initScene() {
     ao.blendIntensity = 0.85;
     const aoRender = ao.render.bind(ao);
     ao.render = (...a) => {                                                    // see-through things (glassy walls, room names, the glass door) shade nothing
-      const off = []; scene.traverse(o => { if (o.isMesh && o.visible && o.material.transparent) { o.visible = false; off.push(o); } });
+      const off = []; scene.traverse(o => { if ((o.isMesh || o.isSprite) && o.visible && o.material.transparent) { o.visible = false; off.push(o); } });
       aoRender(...a); for (const o of off) o.visible = true;
     };
     fx.addPass(ao);
@@ -2151,7 +2151,7 @@ setInterval(() => { if (ready && !document.hidden) draw(); }, 15000);   // keeps
 // This asks the server for the newest copy; if it is newer, the page is opened again under a
 // fresh address (?v=...), which no cache can answer. It never does this in the middle of a sign-in.
 // When you edit this file, change the VERSION text.
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const pageQuery = new URLSearchParams(location.search);
 if (!pageQuery.get("code")) {
   fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
